@@ -1,0 +1,348 @@
+-- โหลด Rayfield UI Library
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "Auto Farm Script",
+   LoadingTitle = "Loading Rayfield UI...",
+   LoadingSubtitle = "by Assistant",
+   ConfigurationSaving = {
+      Enabled = false
+   },
+   KeySystem = false,
+   Theme = "Light" -- เปลี่ยนธีมเริ่มต้นเป็นสีขาว
+})
+
+-- สร้าง Tab หลัก
+local MainTab = Window:CreateTab("Main Controls", 4483362458)
+
+-- ตัวแปรสถานะเปิด/ปิด เมล็ด (Toggles)
+local autoVenom = false
+local autoMushroom = false
+local autoCandyPuff = false
+local autoAmethyst = false
+local autoLavaFungus = false
+local autoGalaxyCap = false
+
+-- ตัวแปรสถานะเปิด/ปิด บูสเตอร์, สุ่มไข่ & ขาย
+local autoGrowth = false
+local autoSpeed = false
+local autoSell = false
+local autoEgg3 = false
+local autoEgg1 = false
+
+-- ตัวแปรเก็บจำนวนที่จะซื้อ (Default: 1)
+local seedAmount = 1
+local boosterAmount = 1
+
+-- ตัวแปรเก็บเวลาหน่วง Cooldown (Default: 1 วินาที)
+local seedDelay = 1
+local boosterDelay = 1
+
+----------------------------------------------------
+-- 1. ฟังก์ชันเสกเมล็ด (Seeds System)
+----------------------------------------------------
+MainTab:CreateSection("Seeds Settings")
+
+MainTab:CreateInput({
+   Name = "จำนวนการซื้อเมล็ด (Seed Amount)",
+   PlaceholderText = "ใส่จำนวน เช่น 1, 10, 100",
+   RemoveTextAfterFocusLost = false,
+   Callback = function(Text)
+      local num = tonumber(Text)
+      if num and num > 0 then
+         seedAmount = num
+      end
+   end,
+})
+
+MainTab:CreateInput({
+   Name = "เวลาหน่วงซื้อเมล็ด / วินาที (Seed Delay)",
+   PlaceholderText = "ใส่เวลาหน่วง เช่น 0.5, 1, 2",
+   RemoveTextAfterFocusLost = false,
+   Callback = function(Text)
+      local num = tonumber(Text)
+      if num and num > 0 then
+         seedDelay = num
+      end
+   end,
+})
+
+MainTab:CreateSection("Seeds Select")
+
+-- Venom Spore Seed
+MainTab:CreateToggle({
+   Name = "Auto Buy: Venom Spore Seed",
+   CurrentValue = false,
+   Flag = "ToggleVenom",
+   Callback = function(Value)
+      autoVenom = Value
+      if autoVenom then
+         task.spawn(function()
+            while autoVenom do
+               local args = { "Venom Spore Seed", seedAmount }
+               game:GetService("ReplicatedStorage"):WaitForChild("BuySeedRequest"):FireServer(unpack(args))
+               task.wait(seedDelay)
+            end
+         end)
+      end
+   end,
+})
+
+-- Magic Mushroom Seed
+MainTab:CreateToggle({
+   Name = "Auto Buy: Magic Mushroom Seed",
+   CurrentValue = false,
+   Flag = "ToggleMushroom",
+   Callback = function(Value)
+      autoMushroom = Value
+      if autoMushroom then
+         task.spawn(function()
+            while autoMushroom do
+               local args = { "Magic Mushroom Seed", seedAmount }
+               game:GetService("ReplicatedStorage"):WaitForChild("BuySeedRequest"):FireServer(unpack(args))
+               task.wait(seedDelay)
+            end
+         end)
+      end
+   end,
+})
+
+-- Candy Puff Seed
+MainTab:CreateToggle({
+   Name = "Auto Buy: Candy Puff Seed",
+   CurrentValue = false,
+   Flag = "ToggleCandyPuff",
+   Callback = function(Value)
+      autoCandyPuff = Value
+      if autoCandyPuff then
+         task.spawn(function()
+            while autoCandyPuff do
+               local args = { "Candy Puff Seed", seedAmount }
+               game:GetService("ReplicatedStorage"):WaitForChild("BuySeedRequest"):FireServer(unpack(args))
+               task.wait(seedDelay)
+            end
+         end)
+      end
+   end,
+})
+
+-- Amethyst Bloom Seed
+MainTab:CreateToggle({
+   Name = "Auto Buy: Amethyst Bloom Seed",
+   CurrentValue = false,
+   Flag = "ToggleAmethyst",
+   Callback = function(Value)
+      autoAmethyst = Value
+      if autoAmethyst then
+         task.spawn(function()
+            while autoAmethyst do
+               local args = { "Amethyst Bloom Seed", seedAmount }
+               game:GetService("ReplicatedStorage"):WaitForChild("BuySeedRequest"):FireServer(unpack(args))
+               task.wait(seedDelay)
+            end
+         end)
+      end
+   end,
+})
+
+-- Lava Fungus Seed
+MainTab:CreateToggle({
+   Name = "Auto Buy: Lava Fungus Seed",
+   CurrentValue = false,
+   Flag = "ToggleLavaFungus",
+   Callback = function(Value)
+      autoLavaFungus = Value
+      if autoLavaFungus then
+         task.spawn(function()
+            while autoLavaFungus do
+               local args = { "Lava Fungus Seed", seedAmount }
+               game:GetService("ReplicatedStorage"):WaitForChild("BuySeedRequest"):FireServer(unpack(args))
+               task.wait(seedDelay)
+            end
+         end)
+      end
+   end,
+})
+
+-- Galaxy Cap Seed
+MainTab:CreateToggle({
+   Name = "Auto Buy: Galaxy Cap Seed",
+   CurrentValue = false,
+   Flag = "ToggleGalaxyCap",
+   Callback = function(Value)
+      autoGalaxyCap = Value
+      if autoGalaxyCap then
+         task.spawn(function()
+            while autoGalaxyCap do
+               local args = { "Galaxy Cap Seed", seedAmount }
+               game:GetService("ReplicatedStorage"):WaitForChild("BuySeedRequest"):FireServer(unpack(args))
+               task.wait(seedDelay)
+            end
+         end)
+      end
+   end,
+})
+
+----------------------------------------------------
+-- 2. ฟังก์ชันเสกบูส (Boosters System)
+----------------------------------------------------
+MainTab:CreateSection("Boosters Settings")
+
+MainTab:CreateInput({
+   Name = "จำนวนการซื้อบูสเตอร์ (Booster Amount)",
+   PlaceholderText = "ใส่จำนวน เช่น 1, 10, 100",
+   RemoveTextAfterFocusLost = false,
+   Callback = function(Text)
+      local num = tonumber(Text)
+      if num and num > 0 then
+         boosterAmount = num
+      end
+   end,
+})
+
+MainTab:CreateInput({
+   Name = "เวลาหน่วงซื้อบูสเตอร์ / วินาที (Booster Delay)",
+   PlaceholderText = "ใส่เวลาหน่วง เช่น 0.5, 1, 2",
+   RemoveTextAfterFocusLost = false,
+   Callback = function(Text)
+      local num = tonumber(Text)
+      if num and num > 0 then
+         boosterDelay = num
+      end
+   end,
+})
+
+MainTab:CreateSection("Boosters Select")
+
+-- Growth Booster
+MainTab:CreateToggle({
+   Name = "Auto Buy: Growth Booster",
+   CurrentValue = false,
+   Flag = "ToggleGrowth",
+   Callback = function(Value)
+      autoGrowth = Value
+      if autoGrowth then
+         task.spawn(function()
+            while autoGrowth do
+               local args = { "Growth Booster", boosterAmount }
+               game:GetService("ReplicatedStorage"):WaitForChild("BuyBoosterRequest"):FireServer(unpack(args))
+               task.wait(boosterDelay)
+            end
+         end)
+      end
+   end,
+})
+
+-- Speed Growth
+MainTab:CreateToggle({
+   Name = "Auto Buy: Speed Growth",
+   CurrentValue = false,
+   Flag = "ToggleSpeed",
+   Callback = function(Value)
+      autoSpeed = Value
+      if autoSpeed then
+         task.spawn(function()
+            while autoSpeed do
+               local args = { "Speed Growth", boosterAmount }
+               game:GetService("ReplicatedStorage"):WaitForChild("BuyBoosterRequest"):FireServer(unpack(args))
+               task.wait(boosterDelay)
+            end
+         end)
+      end
+   end,
+})
+
+----------------------------------------------------
+-- 3. ฟังก์ชันสุ่มไข่ (Egg Hatching System)
+----------------------------------------------------
+MainTab:CreateSection("Egg System")
+
+-- ป้ายคำเตือนการใช้เงิน
+MainTab:CreateLabel("⚠️ คำเตือน: สุ่มไข่ 3 ฟอง ต้องมีเงิน 75M / สุ่ม 1 ฟอง ต้องมีเงิน 25M")
+
+-- สุ่มไข่ 3 ฟอง (Auto)
+MainTab:CreateToggle({
+   Name = "Auto Buy Egg (3 Eggs) [Cost: 75M]",
+   CurrentValue = false,
+   Flag = "ToggleEgg3",
+   Callback = function(Value)
+      autoEgg3 = Value
+      if autoEgg3 then
+         task.spawn(function()
+            while autoEgg3 do
+               local args = { 3 }
+               game:GetService("ReplicatedStorage"):WaitForChild("PetShopRemotes"):WaitForChild("BuyEggWithCoins"):FireServer(unpack(args))
+               task.wait(1)
+            end
+         end)
+      end
+   end,
+})
+
+-- สุ่มไข่ 3 ฟอง (ครั้งเดียว)
+MainTab:CreateButton({
+   Name = "Buy Egg (3 Eggs - Once) [Cost: 75M]",
+   Callback = function()
+      local args = { 3 }
+      game:GetService("ReplicatedStorage"):WaitForChild("PetShopRemotes"):WaitForChild("BuyEggWithCoins"):FireServer(unpack(args))
+   end,
+})
+
+-- สุ่มไข่ 1 ฟอง (Auto)
+MainTab:CreateToggle({
+   Name = "Auto Buy Egg (1 Egg) [Cost: 25M]",
+   CurrentValue = false,
+   Flag = "ToggleEgg1",
+   Callback = function(Value)
+      autoEgg1 = Value
+      if autoEgg1 then
+         task.spawn(function()
+            while autoEgg1 do
+               local args = { 1 }
+               game:GetService("ReplicatedStorage"):WaitForChild("PetShopRemotes"):WaitForChild("BuyEggWithCoins"):FireServer(unpack(args))
+               task.wait(1)
+            end
+         end)
+      end
+   end,
+})
+
+-- สุ่มไข่ 1 ฟอง (ครั้งเดียว)
+MainTab:CreateButton({
+   Name = "Buy Egg (1 Egg - Once) [Cost: 25M]",
+   Callback = function()
+      local args = { 1 }
+      game:GetService("ReplicatedStorage"):WaitForChild("PetShopRemotes"):WaitForChild("BuyEggWithCoins"):FireServer(unpack(args))
+   end,
+})
+
+----------------------------------------------------
+-- 4. ฟังก์ชันขายทั้งหมด (Auto Sell All)
+----------------------------------------------------
+MainTab:CreateSection("Sell System")
+
+MainTab:CreateToggle({
+   Name = "Auto Sell All",
+   CurrentValue = false,
+   Flag = "ToggleSell",
+   Callback = function(Value)
+      autoSell = Value
+      if autoSell then
+         task.spawn(function()
+            while autoSell do
+               local args = { "SellAll" }
+               game:GetService("ReplicatedStorage"):WaitForChild("SellEvent"):FireServer(unpack(args))
+               task.wait(1)
+            end
+         end)
+      end
+   end,
+})
+
+MainTab:CreateButton({
+   Name = "Sell All (Once)",
+   Callback = function()
+      local args = { "SellAll" }
+      game:GetService("ReplicatedStorage"):WaitForChild("SellEvent"):FireServer(unpack(args))
+   end,
+})
